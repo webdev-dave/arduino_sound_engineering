@@ -1,4 +1,6 @@
 
+// ToDo playNote function should be able to accept a MusicNote
+
 int passiveBuzzPin = 9;
 
 // Enum for chromatic scale starting at A
@@ -109,8 +111,6 @@ void playSong(MusicNote song[], int songLength, int BPM) {
     unsigned long noteDuration = calculateNoteLengthMs(BPM, song[i].duration);
     playNote(song[i].note, noteDuration, song[i].octave);
 
-    // Small pause between notes
-    delay(noteDuration * 0.1);
   }
 }
 int BPM;
@@ -118,7 +118,7 @@ int BPM;
 void setup() {
   Serial.begin(9600);
   pinMode(passiveBuzzPin, OUTPUT);
-  BPM = 120;
+  BPM = 115;
 }
 void loop() {
   // "You Are My Sunshine" - more accurate melody
